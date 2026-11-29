@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faith — The Awakening of Faith in the Mahāyāna</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="toolbar">
+    <h1>Faith <span class="subtitle">The Awakening of Faith in the Mahāyāna</span></h1>
+    <div class="controls">
+      <div class="segmented" role="radiogroup" aria-label="Tree direction">
+        <label><input type="radio" name="orient" value="down" checked><span>Top-down</span></label>
+        <label><input type="radio" name="orient" value="right"><span>Left-right</span></label>
+      </div>
+      <div class="segmented" role="radiogroup" aria-label="Level of detail">
+        <label title="The treatise's main sections"><input type="radio" name="detail" value="sections" checked><span>Sections</span></label>
+        <label title="Long sections divided into their parts"><input type="radio" name="detail" value="detailed"><span>Detailed</span></label>
+      </div>
+      <button type="button" id="btn-expand-all" title="Expand every section">Expand all</button>
+      <button type="button" id="btn-collapse-all" title="Show only the parts of the treatise">Collapse all</button>
+      <button type="button" id="btn-zoom-in" title="Zoom in (+)">+</button>
+      <button type="button" id="btn-zoom-out" title="Zoom out to the larger structure (−)">−</button>
+      <button type="button" id="btn-overview" title="Show the whole text (0)">Whole text</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="graph-wrap">
+      <svg id="graph" role="img" aria-label="Map of the treatise's structure">
+        <g id="world">
+          <g id="edges"></g>
+          <g id="nodes"></g>
+        </g>
+      </svg>
+      <p class="hint">Drag to pan · scroll or pinch to zoom · click a node to read it · arrow keys move between nodes</p>
+    </div>
+
+    <aside id="panel" class="panel" hidden aria-live="polite">
+      <button type="button" class="panel-close" id="btn-close" title="Close (Esc)" aria-label="Close">×</button>
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Location in the text"></nav>
+      <p class="node-label" id="node-label"></p>
+      <h2 id="node-title"></h2>
+      <div class="node-body" id="node-body"></div>
+      <div class="links" id="links"></div>
+      <p class="source" id="source"></p>
+    </aside>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
