@@ -603,6 +603,10 @@
   let drag = null;
 
   svg.addEventListener('pointerdown', e => {
+    // The first finger of a new gesture: forget any pointer whose lift was never
+    // reported (iOS can drop it after a pinch), or every later tap would look
+    // like part of a two-finger gesture and be ignored.
+    if (e.isPrimary) pointers.clear();
     svg.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     stopAnim();
@@ -610,6 +614,7 @@
     const toggleEl = e.target.closest('.toggle');
     drag = {
       moved: false, startX: e.clientX, startY: e.clientY,
+      slop: e.pointerType === 'mouse' ? 4 : 10,   // fingers wobble more than a mouse
       nodeId: nodeEl && nodeEl.dataset.id,
       toggleId: toggleEl && toggleEl.dataset.toggle
     };
@@ -630,7 +635,7 @@
       if (d0 > 0) zoomAt(d1 / d0, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
       if (drag) drag.moved = true;
     } else {
-      if (drag && !drag.moved && Math.hypot(cur.x - drag.startX, cur.y - drag.startY) > 4) {
+      if (drag && !drag.moved && Math.hypot(cur.x - drag.startX, cur.y - drag.startY) > drag.slop) {
         drag.moved = true;
         svg.classList.add('dragging');
       }
