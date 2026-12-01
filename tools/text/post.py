@@ -41,6 +41,7 @@ s_fix = [
     ('compassiony to benefit', 'compassion, to benefit'),
     ("a priori'],", 'a priori],'),
     ("upaya-citta?']", 'upaya-citta?]'),
+    ('all common people, (Çravakas,', 'all common people, Çravakas,'),
 ]
 for k in d:
     for a, b in s_fix:

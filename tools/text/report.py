@@ -128,8 +128,32 @@ footnote_words = 0
 
 # Join changes separated by only a word or two, so repeated words ("nor ... nor")
 # are not paired with the wrong neighbour.
+def opcodes():
+    """The differences, with passages the app shows in a different place matched up.
+
+    A moved passage first appears as a long deletion in one place and a long insertion
+    in another. Each such pair is compared on its own, so corrections inside it are
+    still found."""
+    ops = sm.get_opcodes()
+    dels = [o for o in ops if o[0] in ('delete', 'replace') and o[2] - o[1] > 200]
+    inss = [o for o in ops if o[0] in ('insert', 'replace') and o[4] - o[3] > 200]
+    moved = set()
+    for d in dels:
+        for ins in inss:
+            if ins in moved or ins == d:
+                continue
+            m = difflib.SequenceMatcher(None, A[d[1]:d[2]], B[ins[3]:ins[4]], autojunk=False)
+            if m.quick_ratio() > 0.5 and m.ratio() > 0.3:
+                moved.update([d, ins])
+                for t, x1, x2, y1, y2 in m.get_opcodes():
+                    yield t, d[1] + x1, d[1] + x2, ins[3] + y1, ins[3] + y2
+                break
+    for o in ops:
+        if o not in moved:
+            yield o
+
 chunks = []
-for tag, i1, i2, j1, j2 in sm.get_opcodes():
+for tag, i1, i2, j1, j2 in sorted(opcodes(), key=lambda o: (o[1], o[3])):
     if tag == 'equal':
         continue
     if chunks and i1 - chunks[-1][2] <= 2 and j1 - chunks[-1][4] <= 2 \

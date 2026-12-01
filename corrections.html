@@ -24,19 +24,19 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Kind of change</th><th>Count</th></tr></thead>
 <tbody>
-<tr><td>Misread letters and misspellings corrected</td><td>43</td></tr>
-<tr><td>Sanskrit terms: OCR damage repaired</td><td>40</td></tr>
+<tr><td>Misread letters and misspellings corrected</td><td>45</td></tr>
+<tr><td>Sanskrit terms: OCR damage repaired</td><td>43</td></tr>
 <tr><td>Hyphens and word breaks</td><td>16</td></tr>
-<tr><td>Punctuation misread by the OCR</td><td>28</td></tr>
-<tr><td>Sanskrit/Chinese glosses removed, e.g. "suchness (bhutatathata)"</td><td>about 289</td></tr>
-<tr><td>Footnote markers removed (^, *, superscript numbers)</td><td>about 248</td></tr>
-<tr><td>Spaces before punctuation removed ("mind ;" → "mind;")</td><td>144</td></tr>
+<tr><td>Punctuation misread by the OCR</td><td>36</td></tr>
+<tr><td>Sanskrit/Chinese glosses removed, e.g. "suchness (bhutatathata)"</td><td>about 322</td></tr>
+<tr><td>Footnote markers removed (^, *, superscript numbers)</td><td>about 272</td></tr>
+<tr><td>Spaces before punctuation removed ("mind ;" → "mind;")</td><td>162</td></tr>
 </tbody>
 </table></div>
 <p>Counts are of places in the text. "About" means the count comes from pattern matching on the damaged OCR and may be off by a few.</p>
 <h2 id="what-was-removed">What was removed</h2>
 <ul>
-<li><strong>Suzuki's footnotes.</strong> The OCR runs footnotes into the body text, sometimes in the middle of a word split across a page ("quintes- [footnote] sence"). All of them were removed and the split words rejoined: roughly 11,704 words.</li>
+<li><strong>Suzuki's footnotes.</strong> The OCR runs footnotes into the body text, sometimes in the middle of a word split across a page ("quintes- [footnote] sence"). All of them were removed and the split words rejoined: roughly 9,942 words.</li>
 <li><strong>Glosses.</strong> Suzuki follows many English terms with the Sanskrit or Chinese original in parentheses, e.g. "suchness (bhutatathata)", "evolving-consciousness (pravrtti-vijnana)". The OCR mangles most of these ("{bh2ltatathata~)"), so they were removed. Glosses inside square brackets, which are part of Suzuki's sentences ("[or attention, manaskara]"), were kept and repaired.</li>
 <li><strong>Page furniture.</strong> Running heads ("THE AWAKENING OF FAITH", "AÇVAGHOSHA'S DISCOURSE"), page numbers and footnote markers.</li>
 <li><strong>Headings.</strong> Suzuki's section headings ("c. The Threefold Significance of the Mahayana Explained.") are used as the node titles instead of appearing in the body text.</li>
@@ -84,6 +84,7 @@
 <tr><td><code>osciliate</code></td><td>oscillate</td><td>1</td></tr>
 <tr><td><code>ovjn</code></td><td>own</td><td>1</td></tr>
 <tr><td><code>particularisation-consclousness,</code></td><td>particularisation-consciousness,</td><td>1</td></tr>
+<tr><td><code>particularisation;i</code></td><td>particularisation;</td><td>1</td></tr>
 <tr><td><code>perIofeet</code></td><td>perfect</td><td>1</td></tr>
 <tr><td><code>perfumini</code></td><td>perfuming</td><td>1</td></tr>
 <tr><td><code>sa},</code></td><td>say,</td><td>1</td></tr>
@@ -95,6 +96,7 @@
 <tr><td><code>thingsy</code></td><td>things,</td><td>1</td></tr>
 <tr><td><code>transscending</code></td><td>transcending</td><td>1</td></tr>
 <tr><td><code>transcient</code></td><td>transient</td><td>1</td></tr>
+<tr><td><code>Ujiiversal</code></td><td>Universal</td><td>1</td></tr>
 <tr><td><code>US</code></td><td>us</td><td>1</td></tr>
 <tr><td><code>wuth</code></td><td>with</td><td>1</td></tr>
 <tr><td><code>v/omb</code></td><td>womb</td><td>1</td></tr>
@@ -114,12 +116,14 @@
 <tr><td><code>dlayavijndna</code></td><td>alaya-vijnana</td><td>1</td></tr>
 <tr><td><code>dlaya-vijiidna,</code></td><td>alaya-vijnana,</td><td>1</td></tr>
 <tr><td><code>dlaya-vijiidna]</code></td><td>alaya-vijnana]</td><td>1</td></tr>
+<tr><td><code>dlaya-vijndfia]</code></td><td>alaya-vijnana]</td><td>1</td></tr>
 <tr><td><code>dlaya-vijndna]</code></td><td>alaya-vijnana]</td><td>3</td></tr>
 <tr><td><code>Anupadhi9esa</code></td><td>Anupadhiçesa</td><td>1</td></tr>
 <tr><td><code>bhzltatathata].</code></td><td>bhutatathata].</td><td>1</td></tr>
 <tr><td><code>Dhamrakaya</code></td><td>Dharmakaya</td><td>1</td></tr>
 <tr><td><code>7nanaska?-a']</code></td><td>manaskara]</td><td>1</td></tr>
 <tr><td><code>nonemptiness, aunyad'].</code></td><td>nonemptiness].</td><td>1</td></tr>
+<tr><td><code>people,,</code></td><td>people, Çravakas,</td><td>1</td></tr>
 <tr><td><code>Prayekabuddhahood,</code></td><td>Pratyekabuddhahood,</td><td>1</td></tr>
 <tr><td><code>sa7njna],</code></td><td>samjna],</td><td>1</td></tr>
 <tr><td><code>Siitra</code></td><td>Sutra</td><td>1</td></tr>
@@ -136,7 +140,7 @@
 <tr><td><code>Qravakas</code></td><td>Çravakas</td><td>1</td></tr>
 <tr><td><code>^^^^akas</code></td><td>Çravakas</td><td>1</td></tr>
 <tr><td><code>^ravakas</code></td><td>Çravakas</td><td>1</td></tr>
-<tr><td><code>(Jravakas,</code></td><td>Çravakas,</td><td>1</td></tr>
+<tr><td><code>(Jravakas,</code></td><td>Çravakas,</td><td>2</td></tr>
 <tr><td><code>Qravakas,</code></td><td>Çravakas,</td><td>3</td></tr>
 </tbody>
 </table></div>
@@ -169,23 +173,30 @@
 <tr><td><code>''May</code></td><td>"May</td><td>1</td></tr>
 <tr><td><code>''means"</code></td><td>"means"</td><td>1</td></tr>
 <tr><td><code>''perfuming"</code></td><td>"perfuming"</td><td>1</td></tr>
+<tr><td><code>''the</code></td><td>"the</td><td>2</td></tr>
+<tr><td><code>*'the</code></td><td>"the</td><td>1</td></tr>
 <tr><td><code>and'</code></td><td>and</td><td>1</td></tr>
 <tr><td><code>at. tributes,</code></td><td>attributes,</td><td>1</td></tr>
+<tr><td><code>Bodhisattvas.'-</code></td><td>Bodhisattvas.</td><td>1</td></tr>
 <tr><td><code>Buddha,</code></td><td>Buddha.</td><td>1</td></tr>
 <tr><td><code>Buddhas,'</code></td><td>Buddhas,</td><td>1</td></tr>
 <tr><td><code>charity \</code></td><td>charity;</td><td>1</td></tr>
 <tr><td><code>charity}</code></td><td>charity?</td><td>1</td></tr>
 <tr><td><code>citta\ \</code></td><td>citta];</td><td>1</td></tr>
 <tr><td><code>creation</code></td><td>creation?</td><td>1</td></tr>
+<tr><td><code>detre</code></td><td>d'etre</td><td>1</td></tr>
+<tr><td><code>detre,</code></td><td>d'etre,</td><td>1</td></tr>
 <tr><td><code>e,</code></td><td>e.,</td><td>1</td></tr>
 <tr><td><code>e,,</code></td><td>e.,</td><td>1</td></tr>
 <tr><td><code>ignorance\</code></td><td>ignorance;</td><td>1</td></tr>
 <tr><td><code>patience}</code></td><td>patience?</td><td>1</td></tr>
 <tr><td><code>people\</code></td><td>people;</td><td>1</td></tr>
 <tr><td><code>pratyaya\. Nonenlightenment</code></td><td>pratyaya]. Non-enlightenment</td><td>1</td></tr>
+<tr><td><code>prejudices7</code></td><td>prejudices?</td><td>1</td></tr>
 <tr><td><code>priori'],</code></td><td>priori],</td><td>1</td></tr>
 <tr><td><code>soul,"-</code></td><td>soul,</td><td>1</td></tr>
 <tr><td><code>space \</code></td><td>space;</td><td>1</td></tr>
+<tr><td><code>subjectivity'*:</code></td><td>subjectivity":</td><td>1</td></tr>
 <tr><td><code>suchness/</code></td><td>suchness,</td><td>1</td></tr>
 <tr><td><code>suchness.''</code></td><td>suchness.</td><td>1</td></tr>
 <tr><td><code>suchness\</code></td><td>suchness;</td><td>2</td></tr>

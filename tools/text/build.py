@@ -141,7 +141,7 @@ FIX = [
     ('Anupadhi9esa', 'Anupadhiçesa'), ('Dharmawheel', 'Dharma-wheel'), ('Prayekabuddhahood', 'Pratyekabuddhahood'),
     ('Buddha - hood', 'Buddhahood'), ('desstined', 'destined'), ('Spontaneously', 'spontaneously'), ('Boddhisattva', 'Bodhisattva'),
     ('his ovjn past', 'his own past'), ('•nsight', 'insight'), ('excellant', 'excellent'), ('cessation and\' intellectual', 'cessation and intellectual'),
-    ('Dhamrakaya', 'Dharmakaya'), ('attended to the state', 'attained to the state'), ('pureheartedness', 'pure-heartedness'),
+    ('Dhamrakaya', 'Dharmakaya'), ('pureheartedness', 'pure-heartedness'),
     ('selfmanifestation', 'self-manifestation'), ('selfexistence', 'self-existence'), ('egosoul', 'ego-soul'), ('allcontainingly', 'all-containingly'),
     ('birthand-death', 'birth-and-death'), ('birth- and-death', 'birth-and-death'), ('Birth-and- Death', 'Birth-and-Death'),
     ('perfeet', 'perfect'), ('no mind', 'nor mind'), ('^n their', 'in their'), ('osciliate', 'oscillate'), ('straiglit', 'straight'),

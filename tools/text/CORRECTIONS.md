@@ -17,13 +17,13 @@ The scan has 26,589 words between the start of the Discourse and the Glossary; t
 
 | Kind of change | Count |
 |---|---|
-| Misread letters and misspellings corrected | 43 |
-| Sanskrit terms: OCR damage repaired | 40 |
+| Misread letters and misspellings corrected | 45 |
+| Sanskrit terms: OCR damage repaired | 43 |
 | Hyphens and word breaks | 16 |
-| Punctuation misread by the OCR | 28 |
-| Sanskrit/Chinese glosses removed, e.g. "suchness (bhutatathata)" | about 289 |
-| Footnote markers removed (^, *, superscript numbers) | about 248 |
-| Spaces before punctuation removed ("mind ;" → "mind;") | 144 |
+| Punctuation misread by the OCR | 36 |
+| Sanskrit/Chinese glosses removed, e.g. "suchness (bhutatathata)" | about 322 |
+| Footnote markers removed (^, *, superscript numbers) | about 272 |
+| Spaces before punctuation removed ("mind ;" → "mind;") | 162 |
 
 Counts are of places in the text. "About" means the count comes from pattern matching on
 the damaged OCR and may be off by a few.
@@ -32,7 +32,7 @@ the damaged OCR and may be off by a few.
 
 - **Suzuki's footnotes.** The OCR runs footnotes into the body text, sometimes in the middle
   of a word split across a page ("quintes- [footnote] sence"). All of them were removed and
-  the split words rejoined: roughly 11,704 words.
+  the split words rejoined: roughly 9,942 words.
 - **Glosses.** Suzuki follows many English terms with the Sanskrit or Chinese original in
   parentheses, e.g. "suchness (bhutatathata)", "evolving-consciousness (pravrtti-vijnana)".
   The OCR mangles most of these ("{bh2ltatathata~)"), so they were removed. Glosses inside
@@ -93,6 +93,7 @@ These are not OCR repairs:
 | `osciliate` | oscillate | 1 |
 | `ovjn` | own | 1 |
 | `particularisation-consclousness,` | particularisation-consciousness, | 1 |
+| `particularisation;i` | particularisation; | 1 |
 | `perIofeet` | perfect | 1 |
 | `perfumini` | perfuming | 1 |
 | `sa},` | say, | 1 |
@@ -104,6 +105,7 @@ These are not OCR repairs:
 | `thingsy` | things, | 1 |
 | `transscending` | transcending | 1 |
 | `transcient` | transient | 1 |
+| `Ujiiversal` | Universal | 1 |
 | `US` | us | 1 |
 | `wuth` | with | 1 |
 | `v/omb` | womb | 1 |
@@ -122,12 +124,14 @@ These are not OCR repairs:
 | `dlayavijndna` | alaya-vijnana | 1 |
 | `dlaya-vijiidna,` | alaya-vijnana, | 1 |
 | `dlaya-vijiidna]` | alaya-vijnana] | 1 |
+| `dlaya-vijndfia]` | alaya-vijnana] | 1 |
 | `dlaya-vijndna]` | alaya-vijnana] | 3 |
 | `Anupadhi9esa` | Anupadhiçesa | 1 |
 | `bhzltatathata].` | bhutatathata]. | 1 |
 | `Dhamrakaya` | Dharmakaya | 1 |
 | `7nanaska?-a']` | manaskara] | 1 |
 | `nonemptiness, aunyad'].` | nonemptiness]. | 1 |
+| `people,,` | people, Çravakas, | 1 |
 | `Prayekabuddhahood,` | Pratyekabuddhahood, | 1 |
 | `sa7njna],` | samjna], | 1 |
 | `Siitra` | Sutra | 1 |
@@ -144,7 +148,7 @@ These are not OCR repairs:
 | `Qravakas` | Çravakas | 1 |
 | `^^^^akas` | Çravakas | 1 |
 | `^ravakas` | Çravakas | 1 |
-| `(Jravakas,` | Çravakas, | 1 |
+| `(Jravakas,` | Çravakas, | 2 |
 | `Qravakas,` | Çravakas, | 3 |
 
 ## Hyphens and word breaks
@@ -175,23 +179,30 @@ These are not OCR repairs:
 | `''May` | "May | 1 |
 | `''means"` | "means" | 1 |
 | `''perfuming"` | "perfuming" | 1 |
+| `''the` | "the | 2 |
+| `*'the` | "the | 1 |
 | `and'` | and | 1 |
 | `at. tributes,` | attributes, | 1 |
+| `Bodhisattvas.'-` | Bodhisattvas. | 1 |
 | `Buddha,` | Buddha. | 1 |
 | `Buddhas,'` | Buddhas, | 1 |
 | `charity \` | charity; | 1 |
 | `charity}` | charity? | 1 |
 | `citta\ \` | citta]; | 1 |
 | `creation` | creation? | 1 |
+| `detre` | d'etre | 1 |
+| `detre,` | d'etre, | 1 |
 | `e,` | e., | 1 |
 | `e,,` | e., | 1 |
 | `ignorance\` | ignorance; | 1 |
 | `patience}` | patience? | 1 |
 | `people\` | people; | 1 |
 | `pratyaya\. Nonenlightenment` | pratyaya]. Non-enlightenment | 1 |
+| `prejudices7` | prejudices? | 1 |
 | `priori'],` | priori], | 1 |
 | `soul,"-` | soul, | 1 |
 | `space \` | space; | 1 |
+| `subjectivity'*:` | subjectivity": | 1 |
 | `suchness/` | suchness, | 1 |
 | `suchness.''` | suchness. | 1 |
 | `suchness\` | suchness; | 2 |
