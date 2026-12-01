@@ -34,6 +34,17 @@ def fix(s):
     s = re.sub(r'\s+([,.;:?])', r'\1', s)
     return s
 d = {k: fix(v) for k, v in d.items()}
+# Leftovers from glosses whose closing bracket or following comma was misread
+s_fix = [
+    ('birth-and-deathisdrd).', 'birth-and-death.'),
+    ('evolving-consciousnessy they', 'evolving-consciousness, they'),
+    ('compassiony to benefit', 'compassion, to benefit'),
+    ("a priori'],", 'a priori],'),
+    ("upaya-citta?']", 'upaya-citta?]'),
+]
+for k in d:
+    for a, b in s_fix:
+        d[k] = d[k].replace(a, b)
 d['five-practices'] = d['five-practices'].replace('(2) morality (3) patience', '(2) morality; (3) patience')
 d['defiled-mind'] = d['defiled-mind'].replace('totality of thingsy Bodhisattvas', 'totality of things, Bodhisattvas')
 ff = d['four-faiths']

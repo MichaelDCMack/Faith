@@ -7,6 +7,7 @@ An HTML5 reader for *The Awakening of Faith in the Mahāyāna* that shows the tr
 - **Sections / Detailed** switches the level of detail. In **Detailed**, 16 long sections are divided into their parts (59 extra nodes, drawn with dashed outlines). In **Sections**, those parts are read as one passage inside their parent, with markers showing where each part begins. The text is identical in both views.
 - Clicking a node zooms to it and opens its text in the reading panel, with links to its parent, previous and next siblings, children, and all siblings.
 - **−** zooms out one level each time you press it; **Whole text** shows everything.
+- **Corrections** in the toolbar opens a page listing every change made to the scanned text.
 - Every node has its own link (`index.html#node-id`), and the browser's Back and Forward buttons work.
 
 ## Controls
@@ -27,12 +28,13 @@ An HTML5 reader for *The Awakening of Faith in the Mahāyāna* that shows the tr
 - `css/style.css` – styles (follows the system's light or dark mode)
 - `js/data.js` – **the text**: a flat list of nodes (`id`, `parent`, `label`, `title`, `body`, and `detail: true` for parts shown only in the Detailed view)
 - `js/main.js` – tree layout, map rendering, pan and zoom, navigation
+- `corrections.html`, `css/report.css` – the Corrections page, opened from the toolbar (generated; see below)
 - `serve.py` – local development server that turns off browser caching
 - `tools/text/` – scripts that build `js/data.js` from the scanned book (see below)
 
 To change the text, edit `js/data.js`. Each node names its `parent`, and children appear in the order they're listed. Separate paragraphs in `body` with a blank line.
 
-The text is D. T. Suzuki's public-domain translation (*Açvaghosha's Discourse on the Awakening of Faith in the Mahâyâna*, Open Court, 1900), prepared from the [Internet Archive scan](https://archive.org/details/avaghoshasdis00asva). Suzuki's footnotes and his Sanskrit/Chinese glosses in parentheses were removed, and OCR errors were corrected. Node titles follow Suzuki's own headings where he gives them.
+The text is D. T. Suzuki's public-domain translation (*Açvaghosha's Discourse on the Awakening of Faith in the Mahâyâna*, Open Court, 1900), prepared from the [Internet Archive scan](https://archive.org/details/avaghoshasdis00asva). Suzuki's footnotes and his Sanskrit/Chinese glosses in parentheses were removed, and OCR errors were corrected; [`tools/text/CORRECTIONS.md`](tools/text/CORRECTIONS.md) lists every change. Node titles follow Suzuki's own headings where he gives them.
 
 ## Rebuilding the text
 
@@ -42,12 +44,13 @@ The text is D. T. Suzuki's public-domain translation (*Açvaghosha's Discourse o
 tools/text/run.sh
 ```
 
-It runs four steps, with intermediate files in `tools/text/work/`:
+It runs five steps, with intermediate files in `tools/text/work/`:
 
 1. `clean.py` takes out the Discourse, removes footnotes and page furniture, and numbers the paragraphs.
 2. `build.py` assigns paragraphs to nodes, corrects OCR errors and removes glosses.
 3. `post.py` makes final text fixes.
 4. `gen.py` holds the tree (ids, parents, labels, titles) and the Detailed-view splits, and writes `js/data.js`.
+5. `report.py` compares the result with the scan and writes a list of every correction, both as [`tools/text/CORRECTIONS.md`](tools/text/CORRECTIONS.md) and as the app's `corrections.html` page.
 
 Running it overwrites `js/data.js`, so make lasting text corrections in these scripts rather than by hand.
 

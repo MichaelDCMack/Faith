@@ -8,4 +8,5 @@ python3 -I "$here/clean.py" "$here/source/avaghoshasdis00asva.txt" "$work/clean.
 python3 -I "$here/build.py" "$work"
 python3 -I "$here/post.py" "$work"
 python3 -I "$here/gen.py" "$work" "$here/../../js/data.js"
+python3 -I "$here/report.py" "$here/source/avaghoshasdis00asva.txt" "$work/bodies.json" "$here/CORRECTIONS.md" "$here/../../corrections.html"
 echo "Wrote js/data.js"
