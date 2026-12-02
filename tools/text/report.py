@@ -180,8 +180,15 @@ def to_html(md):
             rows = []
             while i < len(lines) and lines[i].startswith('|'):
                 rows.append(lines[i]); i += 1
-            head = ''.join(f'<th>{c}</th>' for c in cells(rows[0]))
-            body = '\n'.join('<tr>' + ''.join(f'<td>{c}</td>' for c in cells(r)) + '</tr>' for r in rows[2:])
+            grid = [cells(r) for r in rows[2:]]
+            # Numbers are right-aligned; short columns ("p. 107") don't wrap.
+            cls = []
+            for j in range(len(cells(rows[0]))):
+                col = [r[j] for r in grid]
+                cls.append(' class="num"' if all(re.fullmatch(r'[\d,]+', c) for c in col)
+                           else ' class="short"' if all(len(c) <= 14 for c in col) else '')
+            head = ''.join(f'<th{k}>{c}</th>' for k, c in zip(cls, cells(rows[0])))
+            body = '\n'.join('<tr>' + ''.join(f'<td{k}>{c}</td>' for k, c in zip(cls, r)) + '</tr>' for r in grid)
             out.append(f'<div class="table-wrap"><table>\n<thead><tr>{head}</tr></thead>\n<tbody>\n{body}\n</tbody>\n</table></div>')
         elif line.startswith('- '):
             items = []

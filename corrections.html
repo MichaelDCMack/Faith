@@ -21,12 +21,12 @@
 <h2 id="checking-the-transcription">Checking the transcription</h2>
 <p>The transcription was read from the page images by Claude, an AI model, in December 2026, and then compared word by word with two machine readings (OCR) made by the Internet Archive in 2008: one of the same Princeton copy, and one of a Wellesley College copy of the same printing.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Of the 26,109 words in the Discourse and its footnotes</th><th></th></tr></thead>
+<thead><tr><th>Of the 26,109 words in the Discourse and its footnotes</th><th class="num"></th></tr></thead>
 <tbody>
-<tr><td>match both OCRs</td><td>24,853</td></tr>
-<tr><td>match one of them</td><td>612</td></tr>
-<tr><td>are close to an OCR reading, which has the accents wrong ("vydkarana" for "vyâkarana")</td><td>518</td></tr>
-<tr><td>match neither</td><td>126</td></tr>
+<tr><td>match both OCRs</td><td class="num">24,853</td></tr>
+<tr><td>match one of them</td><td class="num">612</td></tr>
+<tr><td>are close to an OCR reading, which has the accents wrong ("vydkarana" for "vyâkarana")</td><td class="num">518</td></tr>
+<tr><td>match neither</td><td class="num">126</td></tr>
 </tbody>
 </table></div>
 <p>Words that match neither are mostly italic Sanskrit, Chinese, and words broken across a page, which the OCRs garble or split. Doubtful readings were looked at again in enlarged images. The check caught two misprints that had been typed as the correct word, "transscending" and "Boddhisattva", and both are now copied as printed. The full list of words that match neither OCR is in <code>tools/text/scan/disagreements.txt</code>.</p>
@@ -42,24 +42,24 @@
 </ul>
 <h2 id="misprints-corrected">Misprints corrected</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>Printed</th><th>In the app</th><th>Page</th><th>Note</th></tr></thead>
+<thead><tr><th>Printed</th><th>In the app</th><th class="short">Page</th><th>Note</th></tr></thead>
 <tbody>
-<tr><td>FOR the purpose</td><td>For the purpose</td><td>p. 48</td><td>The first word of the chapter is set in capitals.</td></tr>
-<tr><td>(samvaksambodhi)</td><td>(samyaksambodhi)</td><td>p. 47</td><td>–</td></tr>
-<tr><td>(çûnjatâ)</td><td>(çûnyatâ)</td><td>p. 60</td><td>–</td></tr>
-<tr><td>(acûnyatâ)</td><td>(açûnyatâ)</td><td>p. 69</td><td>Printed elsewhere as açûnyatâ.</td></tr>
-<tr><td>(âkâsa)</td><td>(âkâça)</td><td>p. 107</td><td>Printed elsewhere as âkâça.</td></tr>
-<tr><td>transscending</td><td>transcending</td><td>p. 64</td><td>Printed "trans-/scending" across a line.</td></tr>
-<tr><td>Boddhisattva</td><td>Bodhisattva</td><td>p. 136</td><td>Printed "Bod-/dhisattva" across a line.</td></tr>
-<tr><td>Prayekabuddhahood</td><td>Pratyekabuddhahood</td><td>p. 121</td><td>–</td></tr>
-<tr><td>desstined</td><td>destined</td><td>p. 124</td><td>Printed "des-/stined" across a line.</td></tr>
-<tr><td>excellant</td><td>excellent</td><td>p. 144</td><td>–</td></tr>
-<tr><td>osciliate</td><td>oscillate</td><td>p. 115</td><td>–</td></tr>
-<tr><td>transcient</td><td>transient</td><td>p. 74</td><td>–</td></tr>
-<tr><td>Dhamrakâya</td><td>Dharmakâya</td><td>p. 148</td><td>–</td></tr>
-<tr><td>(darmacakrapravartana)</td><td>(dharmacakrapravartana)</td><td>p. 123</td><td>–</td></tr>
-<tr><td>(vijâkarana)</td><td>(vyâkarana)</td><td>p. 147</td><td>–</td></tr>
-<tr><td>Bodhisattvas When</td><td>Bodhisattvas. When</td><td>p. 145</td><td>A missing full stop.</td></tr>
+<tr><td>FOR the purpose</td><td>For the purpose</td><td class="short">p. 48</td><td>The first word of the chapter is set in capitals.</td></tr>
+<tr><td>(samvaksambodhi)</td><td>(samyaksambodhi)</td><td class="short">p. 47</td><td>–</td></tr>
+<tr><td>(çûnjatâ)</td><td>(çûnyatâ)</td><td class="short">p. 60</td><td>–</td></tr>
+<tr><td>(acûnyatâ)</td><td>(açûnyatâ)</td><td class="short">p. 69</td><td>Printed elsewhere as açûnyatâ.</td></tr>
+<tr><td>(âkâsa)</td><td>(âkâça)</td><td class="short">p. 107</td><td>Printed elsewhere as âkâça.</td></tr>
+<tr><td>transscending</td><td>transcending</td><td class="short">p. 64</td><td>Printed "trans-/scending" across a line.</td></tr>
+<tr><td>Boddhisattva</td><td>Bodhisattva</td><td class="short">p. 136</td><td>Printed "Bod-/dhisattva" across a line.</td></tr>
+<tr><td>Prayekabuddhahood</td><td>Pratyekabuddhahood</td><td class="short">p. 121</td><td>–</td></tr>
+<tr><td>desstined</td><td>destined</td><td class="short">p. 124</td><td>Printed "des-/stined" across a line.</td></tr>
+<tr><td>excellant</td><td>excellent</td><td class="short">p. 144</td><td>–</td></tr>
+<tr><td>osciliate</td><td>oscillate</td><td class="short">p. 115</td><td>–</td></tr>
+<tr><td>transcient</td><td>transient</td><td class="short">p. 74</td><td>–</td></tr>
+<tr><td>Dhamrakâya</td><td>Dharmakâya</td><td class="short">p. 148</td><td>–</td></tr>
+<tr><td>(darmacakrapravartana)</td><td>(dharmacakrapravartana)</td><td class="short">p. 123</td><td>–</td></tr>
+<tr><td>(vijâkarana)</td><td>(vyâkarana)</td><td class="short">p. 147</td><td>–</td></tr>
+<tr><td>Bodhisattvas When</td><td>Bodhisattvas. When</td><td class="short">p. 145</td><td>A missing full stop.</td></tr>
 </tbody>
 </table></div>
 <h2 id="kept-as-printed">Kept as printed</h2>
