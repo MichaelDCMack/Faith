@@ -30,29 +30,28 @@ An HTML5 reader for *The Awakening of Faith in the Mahāyāna* that shows the tr
 - `js/main.js` – tree layout, map rendering, pan and zoom, navigation
 - `corrections.html`, `css/report.css` – the Corrections page, opened from the toolbar (generated; see below)
 - `serve.py` – local development server that turns off browser caching
-- `tools/text/` – scripts that build `js/data.js` from the scanned book (see below)
+- `tools/text/` – the transcription of the book and the scripts that build `js/data.js` from it (see below)
 
-To change the text, edit `js/data.js`. Each node names its `parent`, and children appear in the order they're listed. Separate paragraphs in `body` with a blank line.
+The text is generated: edit the transcription or the scripts in `tools/text/` and rebuild, rather than editing `js/data.js` by hand. In a node's `body`, paragraphs are separated by a blank line, a single line break is kept (lists, verse), and `_underscores_` mark italics.
 
-The text is D. T. Suzuki's public-domain translation (*Açvaghosha's Discourse on the Awakening of Faith in the Mahâyâna*, Open Court, 1900), prepared from the [Internet Archive scan](https://archive.org/details/avaghoshasdis00asva). Suzuki's footnotes and his Sanskrit/Chinese glosses in parentheses were removed, and OCR errors were corrected; [`tools/text/CORRECTIONS.md`](tools/text/CORRECTIONS.md) lists every change. Node titles follow Suzuki's own headings where he gives them.
+The text is D. T. Suzuki's public-domain translation (*Açvaghosha's Discourse on the Awakening of Faith in the Mahâyâna*, Open Court, 1900), transcribed from the page images of the [Internet Archive scan](https://archive.org/details/avaghoshasdis00asva). It keeps Suzuki's Sanskrit and Chinese glosses, italics and accents; his footnotes are left out and a few misprints corrected. [`tools/text/CORRECTIONS.md`](tools/text/CORRECTIONS.md) (the app's Corrections page) lists every difference from the book. Node titles follow Suzuki's own headings where he gives them.
 
 ## Rebuilding the text
 
-`js/data.js` is generated from the Internet Archive's OCR text, kept in `tools/text/source/`. To rebuild it:
+`tools/text/scan/pages/` holds the transcription of the Discourse (pp. 46–149), one file per printed page, read from the scan images and copied as printed: footnotes, italics, accents and misprints included. [`tools/text/scan/README.md`](tools/text/scan/README.md) describes the format. `tools/text/scan/compare.py` checks it word by word against two OCRs of the book (the Princeton copy's in `tools/text/source/`, a Wellesley copy's in `tools/text/scan/`), and [`CHECK.md`](tools/text/scan/CHECK.md) lists readings re-checked at full resolution.
+
+To rebuild `js/data.js`:
 
 ```bash
 tools/text/run.sh
 ```
 
-It runs five steps, with intermediate files in `tools/text/work/`:
+It runs four steps, with intermediate files in `tools/text/work/`:
 
-1. `clean.py` takes out the Discourse, removes footnotes and page furniture, and numbers the paragraphs.
-2. `build.py` assigns paragraphs to nodes, corrects OCR errors and removes glosses.
-3. `post.py` makes final text fixes.
-4. `gen.py` holds the tree (ids, parents, labels, titles) and the Detailed-view splits, and writes `js/data.js`.
-5. `report.py` compares the result with the scan and writes a list of every correction, both as [`tools/text/CORRECTIONS.md`](tools/text/CORRECTIONS.md) and as the app's `corrections.html` page.
-
-Running it overwrites `js/data.js`, so make lasting text corrections in these scripts rather than by hand.
+1. `assemble.py` joins the pages into one text, rejoining paragraphs and words split across pages and setting the footnotes aside.
+2. `build.py` divides the text into nodes and paragraphs, as listed in `layout.json` (each paragraph by its opening words), and corrects the misprints listed in `errata.py`.
+3. `gen.py` holds the tree (ids, parents, labels, titles) and the Detailed-view splits, and writes `js/data.js`.
+4. `report.py` writes [`tools/text/CORRECTIONS.md`](tools/text/CORRECTIONS.md) and the app's `corrections.html`.
 
 ## Running
 

@@ -544,7 +544,15 @@
       for (const para of (text || '').split(/\n\s*\n/)) {
         if (!para.trim()) continue;
         const p = document.createElement('p');
-        p.textContent = para.trim();
+        // _word_ marks Suzuki's italics; a single newline is a line break (lists, verse).
+        para.trim().split(/(_[^_]+_|\n)/).forEach(part => {
+          if (part === '\n') p.appendChild(document.createElement('br'));
+          else if (/^_[^_]+_$/.test(part)) {
+            const em = document.createElement('em');
+            em.textContent = part.slice(1, -1);
+            p.appendChild(em);
+          } else if (part) p.appendChild(document.createTextNode(part));
+        });
         body.appendChild(p);
       }
     };

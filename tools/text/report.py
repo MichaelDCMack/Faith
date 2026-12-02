@@ -1,296 +1,148 @@
-"""Writes CORRECTIONS.md: a list of every change between the scanned text and
-the text the app shows. It compares the two word by word, so it reports what
-actually changed, whichever rule in the pipeline made the change.
+"""Writes CORRECTIONS.md, and with a third argument the app's corrections.html:
+how the app's text was made and every way it differs from the printed book.
 
-    python3 report.py SOURCE.txt WORK/bodies.json CORRECTIONS.md [corrections.html]
-
-With a fourth argument it also writes the report as a web page for the app.
+    python3 report.py WORK CORRECTIONS.md [corrections.html]
 """
-import collections
 import html
-import difflib
 import json
+import os
 import re
 import sys
 
-src, bodies_path, out_path = sys.argv[1], sys.argv[2], sys.argv[3]
-html_path = sys.argv[4] if len(sys.argv) > 4 else None
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, 'scan'))
+from errata import ERRATA, KEPT
+import compare
 
-# ── The two texts, as words ──────────────────────────────────
-lines = open(src, encoding='utf-8').read().split('\n')
-start = next(i for i, l in enumerate(lines) if l.strip() == 'DISCOURSE.') + 1
-end = next(i for i, l in enumerate(lines) if l.strip() == 'GLOSSARY.')
-scan = ''
-for l in lines[start:end]:
-    l = re.sub(r'\s+', ' ', l).strip()
-    if not l:
-        scan += ' '
-    elif scan.rstrip().endswith('-') and not scan.rstrip().endswith(' -'):
-        scan = scan.rstrip()[:-1] + l          # a word hyphenated across a line break
-    else:
-        scan += ' ' + l
-A = scan.split()
-bodies = json.load(open(bodies_path, encoding='utf-8'))
-B = ' '.join(bodies.values()).split()
+work, out_path = sys.argv[1], sys.argv[2]
+html_path = sys.argv[3] if len(sys.argv) > 3 else None
+src = json.load(open(os.path.join(work, 'print.json'), encoding='utf-8'))
+bodies = json.load(open(os.path.join(work, 'bodies.json'), encoding='utf-8'))
+paras = src['paras']
+notes = src['notes']
+app_text = '\n'.join(bodies.values())
 
-try:
-    DICT = {w.strip().lower() for w in open('/usr/share/dict/words', encoding='utf-8')}
-except OSError:
-    DICT = None
 
-# ── Helpers ──────────────────────────────────────────────────
-# A gloss: "(word)", "{word)", "[word)" with a few words inside; a brace the OCR
-# never closed ("{apdyagati."); or one whose "(" was read as "i" ("ijakshana)").
-# Suzuki's own square brackets are text and are kept.
-GLOSS = re.compile(r"\s*(?:[{(][^\s{}()\[\]]*(?:\s[^\s{}()\[\]]+){0,5}\s*[})\]]"
-                   r"|\[[^\s{}()\[\]]*(?:\s[^\s{}()\[\]]+){0,2}\s*[})]"
-                   r"|\{[^{}()\[\]]*?(?:[.,;:?](?=\s|$)|[})\]])"
-                   r"|[{(][^\s{}()\[\]]*(?=[.,;:?]?(?:\s|$))"
-                   r"|\s(?=i[a-z]{4,}'?\))i[a-z]{4,}'?\))")
-COMMON = {'the', 'of', 'and', 'that', 'is', 'in', 'a', 'to', 'lit', 'great', 'vehicle'}
-KEPT = {'vishaya', "i'ishaya"}            # glosses the app keeps
-HEADER = re.compile(r"\s*(?:THE AWAKENING OF FAITH\.?|\d*\s*A\S{0,2}VAGHOSHA'S)\s*(?:[\dIl]\s?){0,3}\d?\s*")
-HEADING = re.compile(r"\s*\b[IVX]+\. [A-Z]{3,}[A-Z ]*\.")
-ENGLISH = {'explicability', 'particularisation', 'consciousness', 'memorise'}
+def plain(s):
+    """Text as shown in the app: italics marks and footnote markers taken out."""
+    return re.sub(r'\[\^[\d.]+\]', '', s).replace('_', '')
 
-def is_gloss(m):
-    text = m.group(0).strip()
-    inner = re.sub(r'[{}()\[\]]', ' ', text).strip().strip('.,;:?')
-    if re.fullmatch(r'[\divx]+', inner) or inner.lower() in KEPT:
-        return False
-    words = [w for w in re.findall(r'[A-Za-z]+', inner.lower()) if len(w) > 1]
-    if any(w in COMMON for w in words):
-        return False
-    if '{' in text or re.search(r'[\^?<;*~/]', inner):
-        return True                        # Suzuki never uses braces; these marks are OCR damage
-    if DICT is None or not words:
-        return True
-    known = sum(w in DICT for w in words if w != 'or')
-    return known * 2 < len(words)          # mostly not English words
 
-def strip_glosses(s):
-    n = 0
-    def repl(m):
-        nonlocal n
-        if not is_gloss(m):
-            if re.match(r'\s*\{\S*\s', m.group(0)):
-                # an unclosed brace ran on into ordinary words: drop only the gloss word
-                n += 1
-                return re.sub(r'^\s*\{\S*', '', m.group(0))
-            return m.group(0)
-        n += 1
-        text = m.group(0)
-        # an unclosed gloss can end with the sentence's punctuation: keep it
-        return '' if re.search(r'[})\]]$', text) else re.search(r'[.,;:?]?$', text).group(0)
-    return GLOSS.sub(repl, s), n
+PAGE_TEXT = {}
+for name in sorted(os.listdir(os.path.join(HERE, 'scan', 'pages'))):
+    PAGE_TEXT[int(name[:3])] = open(os.path.join(HERE, 'scan', 'pages', name), encoding='utf-8').read().split('--- notes')[0]
 
-def mechanical(s):
-    """The scanned text with page heads, footnote markers, glosses and stray spacing taken out."""
-    s = HEADER.sub('', s)
-    s = HEADING.sub('', s)
-    s = s.replace('3^', 'y').replace('(i)', '(1)').replace('{i)', '(1)')
-    # Keep OCR damage that is part of a word, so it is listed as a correction rather than
-    # removed as a marker or gloss: "no^" (nor), "^ravakas" and "(Jravakas" (Çravakas).
-    s = re.sub(r'\{(\S*?)\}(\S*?\))', r'{\1\2', s)  # "{sa7}isdrd)": a } misread inside a gloss
-    s = re.sub(r'\bno\^(?=\s)', 'no\x00', s)
-    s = re.sub(r'(?:(?<=\s)|^)\^(?=n\s)', '\x00', s)   # "^n" for "in"
-    s = re.sub(r'\^+(?=r?a[vm]a|akas)', lambda m: '\x00' * len(m.group(0)), s)
-    s = re.sub(r'\((?=J\^?ra)', '\x01', s)
-    s = re.sub(r"['\"]?\^+['\"]?", '', s)
-    s, _ = strip_glosses(s)
-    s = s.replace('\x00', '^').replace('\x01', '(')
-    s = re.sub(r"(?<=[\w.,;:)\]])[*§]+", '', s)
-    s = re.sub(r'(?<=[a-z][.,;:])\d(?=\s|$)', '', s)
-    s = re.sub(r'\s+([,.;:?])', r'\1', s)
-    return re.sub(r'\s+', ' ', s).strip()
 
-def letters(s):
-    return re.sub(r'[^A-Za-zçÇ]', '', s)
+def pages_of(printed):
+    """Pages where a printed string is, or begins when it runs over a page."""
+    found = sorted(p for p, t in PAGE_TEXT.items() if printed in re.sub(r'\[\^\d+\]', '', t))
+    if not found:
+        found = sorted({p['page'] for p in paras if printed in p['text']})
+    return found
 
-def is_sanskrit(s):
-    if re.search(r'[çÇ]', s):
-        return True
-    if DICT is None:
-        return False
-    words = re.findall(r'[A-Za-z]+', s)
-    return any(w.lower() not in DICT and w.lower().rstrip('s') not in DICT and w.lower() not in ENGLISH
-               for w in words)
+
+def page_list(pages):
+    return ', '.join(f'p. {p}' for p in pages)
+
+
+# ── Facts for the report ──────────────────────────────────────
+for a, b, _ in ERRATA:
+    assert pages_of(a), f'erratum not in the transcription: {a}'
+    assert b in app_text, f'erratum not applied: {a}'
+for a, _ in KEPT:
+    assert a in app_text, f'kept reading not in the app: {a}'
+
+left_out = [p for p in paras if p['kind'] == 'p' and p['page'] < 48]     # the Adoration
+headings = [p for p in paras if p['kind'] == 'h' and p['page'] >= 48 and p['text'] != 'DISCOURSE.']
+note_words = sum(len(plain(n).split()) for n in notes.values())
+glosses = len(re.findall(r'\(_[^()]*?_\)', app_text))
+
+# The transcription checked against the two OCRs (see scan/compare.py).
+mine = compare.page_tokens(0, 999)
+ocr_p = compare.ocr_tokens(os.path.join(HERE, 'source', 'avaghoshasdis00asva.txt'))
+ocr_w = compare.ocr_tokens(os.path.join(HERE, 'scan', 'wellesley_djvu.txt'))
+sp, sw = compare.supported(mine, ocr_p), compare.supported(mine, ocr_w)
+n_words = len(mine)
+n_both = sum(1 for i in range(n_words) if sp[i] == 1 and sw[i] == 1)
+n_one = sum(1 for i in range(n_words) if (sp[i] == 1) != (sw[i] == 1))
+n_close = sum(1 for i in range(n_words) if sp[i] < 1 and sw[i] < 1 and max(sp[i], sw[i]) >= compare.CLOSE)
+n_rest = n_words - n_both - n_one - n_close
+
 
 def cell(s):
     return s.replace('|', '\\|').replace('\n', ' ') or '–'
 
-# ── Compare ──────────────────────────────────────────────────
-sm = difflib.SequenceMatcher(None, A, B, autojunk=False)
-corrections = collections.OrderedDict()   # (scan, final) -> count, per category
-cats = {k: collections.Counter() for k in ('letters', 'sanskrit', 'hyphen', 'punct')}
-counts = collections.Counter()
-footnote_words = 0
 
-# Join changes separated by only a word or two, so repeated words ("nor ... nor")
-# are not paired with the wrong neighbour.
-def opcodes():
-    """The differences, with passages the app shows in a different place matched up.
+def show(s):
+    return plain(s)
 
-    A moved passage first appears as a long deletion in one place and a long insertion
-    in another. Each such pair is compared on its own, so corrections inside it are
-    still found."""
-    ops = sm.get_opcodes()
-    dels = [o for o in ops if o[0] in ('delete', 'replace') and o[2] - o[1] > 200]
-    inss = [o for o in ops if o[0] in ('insert', 'replace') and o[4] - o[3] > 200]
-    moved = set()
-    for d in dels:
-        for ins in inss:
-            if ins in moved or ins == d:
-                continue
-            m = difflib.SequenceMatcher(None, A[d[1]:d[2]], B[ins[3]:ins[4]], autojunk=False)
-            if m.quick_ratio() > 0.5 and m.ratio() > 0.3:
-                moved.update([d, ins])
-                for t, x1, x2, y1, y2 in m.get_opcodes():
-                    yield t, d[1] + x1, d[1] + x2, ins[3] + y1, ins[3] + y2
-                break
-    for o in ops:
-        if o not in moved:
-            yield o
 
-chunks = []
-for tag, i1, i2, j1, j2 in sorted(opcodes(), key=lambda o: (o[1], o[3])):
-    if tag == 'equal':
-        continue
-    if chunks and i1 - chunks[-1][2] <= 2 and j1 - chunks[-1][4] <= 2 \
-            and (i2 - i1) <= 8 and (j2 - j1) <= 8 and chunks[-1][2] - chunks[-1][1] <= 8:
-        c = chunks[-1]
-        chunks[-1] = ('replace', c[1], i2, c[3], j2)
-    else:
-        chunks.append((tag, i1, i2, j1, j2))
+errata_rows = '\n'.join(
+    f'| {cell(show(a))} | {cell(show(b))} | {page_list(pages_of(a))} | {cell(note)} |' for a, b, note in ERRATA)
+kept_rows = '\n'.join(f'| {cell(a)} | {cell(note)} |' for a, note in KEPT)
 
-for tag, i1, i2, j1, j2 in chunks:
-    a, b = ' '.join(A[i1:i2]), ' '.join(B[j1:j2])
-    if i2 - i1 > 25 or j2 - j1 > 25:
-        # Long runs: footnotes, page headers, headings now used as node titles,
-        # and passages that moved. These are summarised in prose, not listed.
-        footnote_words += max(0, (i2 - i1) - (j2 - j1))
-        continue
-    _, g = strip_glosses(a)
-    counts['glosses'] += g
-    counts['markers'] += len(re.findall(r'\^+', a)) + len(re.findall(r"(?<=[\w.,;:)\]])[*§]+", a))
-    if re.search(r'\s[,.;:?]', a):
-        counts['spacing'] += len(re.findall(r'\s[,.;:?]', a))
-    m = mechanical(a)
-    if m == b or not b:
-        continue
-    # Compare word by word, so a correction is shown with just the words that changed.
-    ma, mb = m.split(), b.split()
-    sub = difflib.SequenceMatcher(None, ma, mb, autojunk=False)
-    for t2, x1, x2, y1, y2 in sub.get_opcodes():
-        if t2 == 'equal':
-            continue
-        wa, wb = ' '.join(ma[x1:x2]), ' '.join(mb[y1:y2])
-        if not wa or not wb:
-            continue
-        if len(wa.split()) - len(wb.split()) > 4:
-            footnote_words += len(wa.split()) - len(wb.split())   # a short footnote
-            continue
-        if re.search(r'[{(\[]', wa) and letters(wa).startswith(letters(wb)):
-            counts['glosses'] += 1         # a gloss too damaged for the pattern above
-            continue
-        if letters(wa) == letters(wb) and re.sub(r'[\s-]', '', wa) != re.sub(r'[\s-]', '', wb):
-            cat = 'punct'
-        elif re.sub(r'[\s-]', '', wa) == re.sub(r'[\s-]', '', wb):
-            cat = 'hyphen'
-        elif is_sanskrit(wb):
-            cat = 'sanskrit'
-        else:
-            cat = 'letters'
-        # Show the scan as printed (with its OCR noise), trimmed to the changed words.
-        cats[cat][(wa, wb)] += 1
+md = f"""# How the text was prepared
 
-# ── Write the report ─────────────────────────────────────────
-total = {k: sum(v.values()) for k, v in cats.items()}
+The text in Faith is D. T. Suzuki's translation, *Açvaghosha's Discourse on the Awakening of
+Faith in the Mahâyâna* (Open Court, 1900), now in the public domain. It was transcribed page by
+page from the images of the Internet Archive's scan of the Princeton Theological Seminary copy
+([avaghoshasdis00asva](https://archive.org/details/avaghoshasdis00asva)). The transcription
+keeps the book as printed, with Suzuki's footnotes, italics and accents, and his misprints. The
+app's text is made from it by `tools/text/run.sh`, and this page by `tools/text/report.py`.
 
-def table(cat):
-    rows = sorted(cats[cat].items(), key=lambda kv: (kv[0][1].lower(), kv[0][0]))
-    out = ['| Scan (after removing glosses and markers) | Now | Times |', '|---|---|---|']
-    for (a, b), n in rows:
-        out.append(f'| `{cell(a)}` | {cell(b)} | {n} |')
-    return '\n'.join(out)
+## Checking the transcription
 
-md = f"""# Corrections to the scanned text
+The transcription was read from the page images by Claude, an AI model, in December 2026, and
+then compared word by word with two machine readings (OCR) made by the Internet Archive in 2008:
+one of the same Princeton copy, and one of a Wellesley College copy of the same printing.
 
-The text in Faith comes from the Internet Archive's OCR of D. T. Suzuki's translation
-(*Açvaghosha's Discourse on the Awakening of Faith in the Mahâyâna*, Open Court, 1900;
-[scan](https://archive.org/details/avaghoshasdis00asva)). This page lists how the app's text
-differs from that OCR. It was produced by `tools/text/report.py`, which compares the two
-word by word, and is regenerated by `tools/text/run.sh`.
-
-OCR (optical character recognition) is the software that turned the scanned page images into
-text. It misreads some characters ("Qravaka" for "Çravaka", "}}" for "y") and runs Suzuki's
-footnotes into the main text; those are the errors corrected here.
-
-The scan has {len(A):,} words between the start of the Discourse and the Glossary; the app has
-{len(B):,}. Almost all of the difference is Suzuki's footnotes.
-
-## Summary
-
-| Kind of change | Count |
+| Of the {n_words:,} words in the Discourse and its footnotes | |
 |---|---|
-| Misread letters and misspellings corrected | {total['letters']} |
-| Sanskrit terms: OCR damage repaired | {total['sanskrit']} |
-| Hyphens and word breaks | {total['hyphen']} |
-| Punctuation misread by the OCR | {total['punct']} |
-| Sanskrit/Chinese glosses removed, e.g. "suchness (bhutatathata)" | about {counts['glosses']} |
-| Footnote markers removed (^, *, superscript numbers) | about {counts['markers']} |
-| Spaces before punctuation removed ("mind ;" → "mind;") | {counts['spacing']} |
+| match both OCRs | {n_both:,} |
+| match one of them | {n_one:,} |
+| are close to an OCR reading, which has the accents wrong ("vydkarana" for "vyâkarana") | {n_close:,} |
+| match neither | {n_rest:,} |
 
-Counts are of places in the text. "About" means the count comes from pattern matching on
-the damaged OCR and may be off by a few.
+Words that match neither are mostly italic Sanskrit, Chinese, and words broken across a page,
+which the OCRs garble or split. Doubtful readings were looked at again in enlarged images. The check caught two
+misprints that had been typed as the correct word, "transscending" and "Boddhisattva", and
+both are now copied as printed. The full list of words that match neither OCR is in
+`tools/text/scan/disagreements.txt`.
 
-## What was removed
+The text Faith used before was made by correcting the 2008 OCR. Apart from the Sanskrit and
+Chinese glosses, which that text left out, it agrees with the new transcription word for word
+except in one place. On page 62 the book reads "Now we speak of enlightenment *a posteriori*",
+where the old text had "a priori".
 
-- **Suzuki's footnotes.** The OCR runs footnotes into the body text, sometimes in the middle
-  of a word split across a page ("quintes- [footnote] sence"). All of them were removed and
-  the split words rejoined: roughly {footnote_words:,} words.
-- **Glosses.** Suzuki follows many English terms with the Sanskrit or Chinese original in
-  parentheses, e.g. "suchness (bhutatathata)", "evolving-consciousness (pravrtti-vijnana)".
-  The OCR mangles most of these ("{{bh2ltatathata~)"), so they were removed. Glosses inside
-  square brackets, which are part of Suzuki's sentences ("[or attention, manaskara]"), were
-  kept and repaired.
-- **Page furniture.** Running heads ("THE AWAKENING OF FAITH", "AÇVAGHOSHA'S DISCOURSE"),
-  page numbers and footnote markers.
-- **Headings.** Suzuki's section headings ("c. The Threefold Significance of the Mahayana
-  Explained.") are used as the node titles instead of appearing in the body text.
+## How the app differs from the book
 
-## Editorial changes
+- **Footnotes.** Suzuki's {len(notes)} footnotes ({note_words:,} words) are not shown.
+- **The Adoration.** The {len(left_out)} short paragraphs of the Adoration (pp. 46–47), before
+  the Discourse begins, are not included.
+- **Headings.** Suzuki's {len(headings)} headings ("c. The Threefold Significance of the
+  Mahâyâna Explained.") are used as node titles instead of appearing in the text. Nodes with no
+  heading of his have titles added to divide long sections.
+- **Paragraphs.** Some long paragraphs are divided between nodes, and the opening list of the
+  five parts, the three divisions of the Explanation and the closing verses are set one item to
+  a line.
+- **Moved passages.** Two paragraphs on perfuming (p. 95, "Again the incessant perfuming…" and
+  "The perfuming of the pure dharma…") are placed with "The Inter-perfuming of Four Powers"
+  rather than where they are printed.
+- **Misprints.** The {len(ERRATA)} misprints below are corrected. Suzuki's Sanskrit and Chinese
+  glosses, e.g. "suchness (*bhûtatathatâ*)", appear as printed ({glosses} of them).
 
-These are not OCR repairs:
+## Misprints corrected
 
-- **Accents.** The OCR renders Suzuki's ç as 9, Q, (J, ^ or g ("A9vaghosha",
-  "Qravaka"). These are restored as ç ("Açvaghosha", "Çravaka"). Other diacritics (â, ñ) are
-  written without accents, as most of the OCR has them.
-- **Numbered lists.** "(i)" is printed for "(1)" throughout the OCR and was changed to "(1)".
-- **Added text.** The opening node lists the five parts of the treatise, and the
-  Interpretation node lists its three divisions, taken from Suzuki's headings. The closing
-  verses are set as four lines.
-- **Paragraphs.** "The Four Aspects of Faith" was one paragraph; it is now one per faith.
-- **Moved passages.** Two paragraphs on perfuming appear with their section rather than
-  where the page layout put them.
-- **Capitals.** "Spontaneously" in mid-sentence and "Let US" were lowered to
-  "spontaneously" and "Let us"; both are listed in the first table below.
+| Printed | In the app | Page | Note |
+|---|---|---|---|
+{errata_rows}
 
-## Misread letters and misspellings
+## Kept as printed
 
-{table('letters')}
-
-## Sanskrit terms
-
-{table('sanskrit')}
-
-## Hyphens and word breaks
-
-{table('hyphen')}
-
-## Punctuation
-
-{table('punct')}
+| Printed | Note |
+|---|---|
+{kept_rows}
 """
 open(out_path, 'w', encoding='utf-8').write(md)
 
@@ -358,7 +210,7 @@ if html_path:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="darkreader-lock">
-  <title>Corrections to the scanned text — Faith</title>
+  <title>How the text was prepared — Faith</title>
   <link rel="stylesheet" href="css/report.css">
 </head>
 <body>
@@ -375,4 +227,4 @@ if html_path:
 """
     open(html_path, 'w', encoding='utf-8').write(page)
     print(f'Wrote {html_path}')
-print(f'Wrote {out_path}: ' + ', '.join(f'{k} {v}' for k, v in total.items()))
+print(f'Wrote {out_path}')

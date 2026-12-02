@@ -1,0 +1,9 @@
+@page 105
+Let us next go over to and examine the other skandhas [that have temporal existence]. We find there too that we can gradually reduce them to kshanas [i. e., infinitesimal divisions of time], whose nature, however closely scrutinised, does not give any sign of [indivisible] oneness.
+
+It is even the same with the objects of non-aggregate (_asamskrta-dharma_).[^1] They cannot have their own existence independent of the universe (_dharmadhâtu_). Be it therefore understood that the same may be said in regard to all objects without exception in the ten quarters of space.[^2]
+
+As a lost man who takes the east for the west,
+--- notes
+[^1] All phenomena in the world, physical as well as mental, are divided into two great classes: (1) _Samskrtadharma_, i. e., that which consists of parts temporal or spatial; (2) _Asamskrtadharma_, i. e., that which does not consist of parts. The first class is subdivided into four principal departments which are also subject to a further subdivision, seventy-two in the Hînayâna system (according to the _Abhidharmakoça-çâstra_), and ninety-four in the Mahâyâna (according to the _Vijnânamâtrasiddhi-çâstra_). The four principal departments are: (1) _Rûpa_ (physical phenomena); (2) _Citta_ (thought or understanding); (3) _Caittadharma_ or _Cittasamprayuktasamskâra_ (mental phenomena); (4) _Cittaviprayuktasamskâra_ (that which does not belong to the former, namely, relation that obtains among things). As for the second class, _Asamskrtadharma_, Mahâyânists subdivide it into six while Hînayânists subdivide it into three. For details see the two Çâstras above mentioned.
+[^2] The last five paragraphs are missing in the older translation which has simply this instead: "The external world which consists in the six objects of sense does not exist independently of our mind, and the mind having no forms and attributes cannot be grasped even if we search for it throughout the ten quarters."

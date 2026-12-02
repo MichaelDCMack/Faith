@@ -3,3 +3,7 @@
 .vscode/
 node_modules/
 tools/text/work/
+tools/text/scan/img/
+tools/text/scan/read/
+tools/text/scan/zoom/
+__pycache__/

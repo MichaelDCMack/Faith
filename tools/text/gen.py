@@ -89,11 +89,11 @@ SPLITS = {
                       ('defiled-interrelated', 'Interrelated and Non-interrelated', 2), ('defiled-hindrances', 'The Two Hindrances', 4)]),
  'perfuming-defiled': (2, [('pd-world', 'Perfuming by the External World', 1), ('pd-mind', 'Perfuming by the Subjective Mind', 1),
                            ('pd-ignorance', 'Perfuming by Ignorance', 1)]),
- 'essence-perfuming': (1, [('ep-differ', 'Why Beings Differ', 2), ('ep-fire', 'Inner Cause and Outer Condition', 2),
+ 'essence-perfuming': (2, [('ep-differ', 'Why Beings Differ', 3), ('ep-fire', 'Inner Cause and Outer Condition', 3),
                            ('ep-actualised', 'How Both Are Actualised', 3)]),
  'activity-perfuming': (1, [('individual-cause', 'The Individual Cause', 6), ('universal-cause', 'The Universal Cause', 1)]),
- 'buddha-bodies': (0, [('body-transformation', 'The Body of Transformation', 2), ('body-bliss', 'The Body of Bliss', 2),
-                       ('bodies-perceived', 'How Each Is Perceived', 4), ('bodies-forms', 'How the Formless Appears in Forms', 3)]),
+ 'buddha-bodies': (0, [('body-transformation', 'The Body of Transformation', 2), ('body-bliss', 'The Body of Bliss', 3),
+                       ('bodies-perceived', 'How Each Is Perceived', 4), ('bodies-forms', 'How the Formless Appears in Forms', 4)]),
  'ordinary-views': (1, [('view-1', 'First: The Dharmakaya Is Not Like Space', 3), ('view-2', 'Second: Suchness Is Not a Nothing', 2),
                         ('view-3', 'Third: No Matter and Mind in the Tathagata’s Womb', 2),
                         ('view-4', 'Fourth: Defilement Is Not Contained in the Tathagata’s Womb', 2),
@@ -103,10 +103,10 @@ SPLITS = {
  'aspiration-understanding': (1, [('par-charity', 'Perfection of Charity', 1), ('par-morality', 'Perfection of Morality', 1),
                                   ('par-patience', 'Perfection of Patience', 1), ('par-energy', 'Perfection of Energy', 1),
                                   ('par-tranquilisation', 'Perfection of Tranquilisation', 1), ('par-wisdom', 'Perfection of Wisdom', 1)]),
- 'insight-questions': (0, [('q-omniscience', 'How Omniscience Is Possible', 2), ('q-seeing', 'Why Beings Cannot Always See Buddhas', 2)]),
+ 'insight-questions': (0, [('q-omniscience', 'How Omniscience Is Possible', 2), ('q-seeing', 'Why Beings Cannot Always See Buddhas', 3)]),
  'four-faiths': (1, [('faith-fundamental', 'Faith in the Fundamental', 1), ('faith-buddha', 'Faith in the Buddha', 1),
                      ('faith-dharma', 'Faith in the Dharma', 1), ('faith-samgha', 'Faith in the Samgha', 1)]),
- 'observation': (2, [('contemplations', 'The Contemplations', 6), ('great-vows', 'The Great Vows', 3)]),
+ 'observation': (2, [('contemplations', 'The Contemplations', 7), ('great-vows', 'The Great Vows', 3)]),
 }
 DETAIL = set()
 T2 = []
@@ -141,10 +141,11 @@ out = ['''// The text of the treatise as a list of nodes.
 //
 // Text: Açvaghosha's Discourse on the Awakening of Faith in the Mahâyâna,
 // translated by Teitaro Suzuki (Chicago: Open Court, 1900). Public domain.
-// Prepared from the Internet Archive OCR scan (archive.org/details/avaghoshasdis00asva):
-// Suzuki's footnotes and his Sanskrit/Chinese glosses in parentheses were removed,
-// and OCR errors were corrected. Node titles follow Suzuki's own headings where he
-// gives them; the remaining titles were added to divide long sections.
+// Transcribed from the page images of the Internet Archive scan
+// (archive.org/details/avaghoshasdis00asva); see tools/text/scan/. Suzuki's
+// footnotes are left out and a few misprints are corrected (corrections.html).
+// _Underscores_ mark his italics. Node titles follow Suzuki's own headings where
+// he gives them; the remaining titles were added to divide long sections.
 
 window.FAITH_TEXT = {
   title: 'The Awakening of Faith in the Mahāyāna',
